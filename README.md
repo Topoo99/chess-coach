@@ -15,3 +15,5 @@ npm run counts    # content by area and level -> content/COUNTS.md
 Written content is in `content/*.txt`; `tools/openings.ts`, `tools/endgames.ts`, `tools/masters.ts` and `tools/content.ts` check it and write `src/data`.
 
 Licence: GPL-3.0-or-later (`public/LICENSE.txt`). Stockfish.js 19.0.2 (GPL-3.0): https://github.com/nmrugg/stockfish.js · chessground (GPL-3.0-or-later): https://github.com/lichess-org/chessground · chess.js (BSD-2-Clause) · Lichess puzzles and games (CC0) · Lichess tablebase results · master game moves from pgnmentor.com collections · cburnett pieces (GPLv2+) · Bricolage Grotesque (OFL-1.1)
+
+App: https://topoo99.github.io/chess-coach/ (branch gh-pages holds the built app; keep this address, phone data belongs to it)

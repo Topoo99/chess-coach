@@ -1,0 +1,25 @@
+0|Morphy, Paul |Duke Karl|1858||The Opera Game|Every move brings a new piece into the attack. Black moves the same pieces and never castles.
+0|Reti|Tartakower|1910||Mate in eleven moves|A double check cannot be blocked. White gives the queen to pull the king onto the right square.
+0|Capablanca|Bernstein, Jacob|1913||Punishing slow development|White controls e5 and attacks before Black is ready.
+1|Steinitz|Von Bardeleben|1895||The rook that nobody can take|The black king stayed in the centre. An open e-file is enough.
+1|Lasker, Emanuel|Bauer, Johann|1889||Two bishops sacrificed|White opens the king with both bishops, then brings a rook.
+1|Paulsen|Morphy|1857|C48|The queen for an attack|Black gives the queen for a bishop and the white king cannot be saved.
+1|Anderssen|Kieseritzky|1851|3.Bc4 Qh4+ 4.Kf1 b5 5.Bxb5 Nf6 6.Nf3 Qh6 7.d3|The Immortal Game|White gives almost everything and mates with three small pieces.
+2|Rotlewi|Rubinstein|1907|D40|Rubinstein's Immortal|All the black pieces point at the king, then the sacrifices come one after another.
+2|Levitsky|Marshall|1912||The queen lands among the pawns|A queen move that can be taken in three ways, and every way loses.
+2|Capablanca|Marshall|1918||Calm defence|White takes the pawn, survives the attack by giving nothing, and wins on the other side.
+2|Capablanca|Spielmann|1927||The passed pawn decides|White gives a piece so that the a-pawn cannot be stopped.
+2|Morphy, Paul |Harrwitz|1858|3.d4 exd4 4.Qxd4 Nc6 5.Bb5 Bd7 6.Bxc6 Bxc6 7.Bg5 f6|Simple pressure|Morphy develops, takes the open lines and wins with natural moves.
+3|Capablanca|Tartakower|1924||The active king|In a rook endgame White gives pawns to bring the king forward. Activity beats material.
+3|Pillsbury|Tarrasch|1895||Attack while the other side is slower|White builds on the king's side with a knight on e5. Black is quick on the other wing, but the king matters more.
+3|Rubinstein|Salwe|1908|D33|Block the weak pawns|White plays against the weak c- and d-pawns, blocks them and wins them.
+3|Lasker, Emanuel|Capablanca|1914||The knight on e6|In a quiet position without queens White takes a hole on e6 and the black pieces have no air.
+3|Rubinstein|Lasker, Emanuel|1909||Small threats, one after another|White wins a pawn with quiet, exact moves and then converts it.
+4|Saemisch|Nimzowitsch|1923|Copenhagen|The Immortal Zugzwang|Black takes all the space. In the end White has many pieces and no good move.
+4|Alekhine|Nimzowitsch|1930||Pressure on one file|White puts all heavy pieces on the c-file and Black runs out of moves.
+4|Johner|Nimzowitsch|1926||Stop the pawns first|Black blocks White's pawns completely before starting the own attack.
+4|Reti|Bogoljubow|1924||Opening the centre at the right time|White waits with the pawns, then opens the position when the pieces are better placed.
+5|Bogoljubow|Alekhine|1922||The queen promotes three times|Black plays on the whole board and the passed pawn decides.
+5|Reti|Alekhine|1925||A combination from an equal position|Black keeps the tension and finds a long tactical sequence.
+5|Alekhine|Capablanca|1927|D51|Two weaknesses|A long endgame: one weakness can be held, two cannot.
+5|Schlechter|John|1905||Dark squares|White takes the dark squares step by step until Black cannot move.

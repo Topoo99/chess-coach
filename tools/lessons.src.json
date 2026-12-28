@@ -1,0 +1,24 @@
+[{
+  "id": "end-kpk-opposition", "band": 1, "pack": "pilot", "type": "endgame", "title": "The opposition: who blocks whom",
+  "idea": "Two kings face each other with one square between them: that is the opposition. Whoever has to move now is worse off, because they must step aside.",
+  "ideaMore": "Why it matters: in king and pawn against king, if you have the opposition, your king gets through and the pawn becomes a queen. If your opponent has it, it is a draw.",
+  "mistake": { "fen": "8/8/4k3/8/3K4/4P3/8/8 w - - 0 1", "move": "e3e4", "reply": "e6d6", "text": "Rushing the pawn. After e4, Black plays Kd6 and takes the opposition. Draw. The rule: king first, pawn later." },
+  "guided": [
+    { "fen": "8/8/4k3/8/3K4/4P3/8/8 w", "goal": "win", "moves": 3, "ask": "White to move and win. Put your king opposite theirs, one square apart.", "hints": ["Not the pawn. The king.", "The black king is on e6. Which square faces it, one square apart?"], "arrow": ["d4", "e4"], "good": "That is it. Now Black has to step aside.", "badPawn": "Too early for the pawn. Now the black king takes the opposition and stops you.", "badKing": "Your king left the opposition. Black takes it instead." },
+    { "fen": "4k3/8/8/4K3/4P3/8/8/8 b", "goal": "draw", "moves": 3, "ask": "Now you are Black and want a draw. Take the opposition first.", "hints": ["The white king is on e5. Leave one square between you.", "Straight in front of it, on the same file."], "arrow": ["e8", "e7"], "good": "Good. White cannot get through.", "badKing": "Now White takes the opposition and the king gets through. The draw is gone." }
+  ],
+  "exercises": [
+    { "fen": "8/3k4/8/3PK3/8/8/8/8 b", "goal": "draw", "moves": 2, "ask": "Black to move and draw.", "hints": ["Where is the opposition against a king on e5?"], "good": "Correct: the kings face each other.", "badKing": "The white king will advance. You need to stand opposite it." },
+    { "fen": "8/3k4/3P4/3K4/8/8/8/8 b", "goal": "draw", "moves": 3, "ask": "You have to step back. Where?", "hints": ["Step straight back, not to the side.", "From d8 you can take the opposition wherever the king goes."], "good": "Straight back. Remember it.", "badKing": "You stepped to the side: White takes the opposition and the pawn gets through." },
+    { "fen": "2k5/8/2K5/2P5/8/8/8/8 w", "goal": "win", "moves": 3, "ask": "Your king is ahead of the pawn on the 6th rank. Win.", "hints": ["Clear the way for the pawn, and stay ahead of it.", "King to the side: b6 or d6."], "good": "King on the 6th rank: winning.", "badPawn": "The pawn is still blocked by your own king.", "badKing": "You went back. The king must stay on the 6th rank." },
+    { "fen": "3k4/8/3PK3/8/8/8/8/8 w", "goal": "win", "moves": 2, "ask": "Is it time to push the pawn?", "hints": ["If the pawn advances without giving check, your opponent must step aside."], "good": "The pawn reached the 7th rank without check: that was the moment.", "badKing": "You let Black take the opposition." }
+  ],
+  "test": [
+    { "fen": "8/4k3/8/3K4/4P3/8/8/8 b", "goal": "draw", "moves": 2, "ask": "Black to move, draw.", "good": "Correct.", "badKing": "You need to face the king." },
+    { "fen": "8/5k2/5P2/5K2/8/8/8/8 b", "goal": "draw", "moves": 3, "ask": "Black to move, draw.", "good": "Correct, straight back.", "badKing": "The side loses. Straight back." },
+    { "fen": "8/8/3k4/8/2K5/3P4/8/8 w", "goal": "win", "moves": 2, "ask": "White to move and win.", "good": "Correct, king first.", "badPawn": "Too early for the pawn.", "badKing": "You lost the opposition." },
+    { "fen": "8/5k2/8/5PK1/8/8/8/8 b", "goal": "draw", "moves": 2, "ask": "Black to move, draw.", "good": "Correct.", "badKing": "The white king will get through." }
+  ],
+  "need": 3,
+  "source": "The topic is covered in Capablanca, Chess Fundamentals (Project Gutenberg 33870). The words and positions here were written for this app."
+}]

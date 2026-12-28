@@ -1,0 +1,29 @@
+rows 6217718, frames 36, pack 5000
+0-800 fork: gate 70 (dataset 436), train 108
+0-800 hangingPiece: gate 70 (dataset 750), train 108
+0-800 mateIn1: gate 70 (dataset 3466), train 108
+0-800 pin: gate 35 (dataset 35), train 143
+1100-1400 attraction: gate 70 (dataset 10591), train 108
+1100-1400 capturingDefender: gate 70 (dataset 2287), train 108
+1100-1400 doubleCheck: gate 70 (dataset 1984), train 108
+1100-1400 mateIn3: gate 70 (dataset 17444), train 108
+1100-1400 sacrifice: gate 70 (dataset 20005), train 108
+1100-1400 trappedPiece: gate 70 (dataset 2272), train 108
+1400-1700 clearance: gate 70 (dataset 4364), train 108
+1400-1700 defensiveMove: gate 70 (dataset 12733), train 108
+1400-1700 exposedKing: gate 70 (dataset 11695), train 108
+1400-1700 intermezzo: gate 70 (dataset 5906), train 108
+1400-1700 kingsideAttack: gate 70 (dataset 23453), train 108
+1400-1700 long: gate 70 (dataset 101012), train 108
+1700-2000 interference: gate 70 (dataset 1389), train 108
+1700-2000 quietMove: gate 70 (dataset 10652), train 108
+1700-2000 veryLong: gate 70 (dataset 22960), train 108
+1700-2000 xRayAttack: gate 70 (dataset 1010), train 108
+1700-2000 zugzwang: gate 70 (dataset 2694), train 108
+800-1100 attackingF2F7: gate 70 (dataset 973), train 108
+800-1100 backRankMate: gate 70 (dataset 3535), train 108
+800-1100 deflection: gate 70 (dataset 1878), train 108
+800-1100 discoveredAttack: gate 70 (dataset 4808), train 108
+800-1100 mateIn2: gate 70 (dataset 17469), train 108
+800-1100 skewer: gate 70 (dataset 2805), train 108
+mix 2000+: 194

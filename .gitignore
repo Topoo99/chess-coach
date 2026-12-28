@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+DESIGN.md
+backups
+.wrangler
+.dev.vars
+dist-*
+archive
+.claude
+tools/.tablebase-cache.json
+docs/preview.png

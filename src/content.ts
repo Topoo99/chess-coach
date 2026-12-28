@@ -1,0 +1,37 @@
+// Everything the app can teach. Built and verified by tools/*.ts; nothing here is written by hand without a check.
+import lessons from './data/lessons.json'; import openings from './data/openings.json'; import endgames from './data/endgames.json'; import masters from './data/masters.json'; import type { Domain, TopicInfo } from './core/coach.ts';
+export interface Demo { f: string; u: string; r: string[]; b: string; pv: string[]; what: string; missed: string }
+export interface Opening { id: string; as: 'w' | 'b'; group: 'italian' | 'caro' | 'slav' | 'side' | 'own'; band: number; name: string; idea: string; moves: string[]; why: (string | null)[]; plan: string; trap?: { moves: string; bad: string; punish: string; text: string } }
+export interface Ending { id: string; band: number; as: 'w' | 'b'; goal: 'win' | 'draw'; fen: string; name: string; idea: string; mistake: string; by: string; wrong?: { u: string; r: string | null }; variants: string[] }
+export interface Master { id: string; band: number; title: string; idea: string; white: string; black: string; year: string; site: string; result: string; win: 'w' | 'b'; moves: string[]; keys: number[] }
+export interface Topic extends TopicInfo { name: string; idea: string; spot: string; parts: string[]; mistake: string; src: string; source: string; demo?: Demo | null; opening?: Opening; ending?: Ending; master?: Master }
+const LI = 'Positions: Lichess puzzle database (CC0). Solutions from the dataset; the mistake shown is checked with Stockfish 19.'; const GA = 'Positions: rated games from the Lichess database (CC0), checked with Stockfish 19.';
+export const OPENINGS = openings as unknown as Opening[]; export const ENDINGS = endgames as unknown as Ending[]; export const MASTERS = masters as unknown as Master[];
+export const openingTopic = (o: Opening): Topic => ({ id: 'o-' + o.id, domain: 'openings', band: o.band, as: o.as, name: o.name, idea: o.idea, spot: o.plan, parts: ['the moves and the reason for each', ...(o.trap ? ['the trap in this line'] : []), 'the plan after the opening'], mistake: 'Learning moves without the reasons. The first surprise then ends your knowledge.', src: 'opening', source: 'Moves are common theory. Every move is checked with Stockfish 19, the comments are written for this app.', opening: o });
+export const TOPICS: Topic[] = [
+  ...(lessons as unknown as Topic[]).map((l) => ({ ...l, source: l.domain === 'tactics' || l.domain === 'calculation' || l.domain === 'endgames' ? LI : GA })), ...OPENINGS.map(openingTopic),
+  ...ENDINGS.map<Topic>((e) => ({ id: 'e-' + e.id, domain: 'endgames', band: e.band, as: e.as, name: e.name, idea: e.idea, spot: e.goal === 'win' ? 'This is a win. Reach it on the board and you know where the game is going.' : 'This is a draw. If you are worse, steer for it.', parts: ['the method', 'the same ending from other squares', 'played out against Stockfish'], mistake: e.mistake, src: 'ending', source: e.by === 'tablebase' ? 'Result checked with the Lichess endgame tablebase.' : 'Too many pieces for the tablebase. Checked with Stockfish 19.', ending: e })),
+  ...MASTERS.map<Topic>((m) => ({ id: m.id, domain: 'masters', band: m.band, name: m.title, idea: m.idea, spot: `${m.white} against ${m.black}, ${m.site} ${m.year}. You play the winner’s side.`, parts: ['guess the moves at the key moments'], mistake: 'Looking at the move before you have your own idea.', src: 'master', source: 'The moves are historical facts (collection: pgnmentor.com). Key moments chosen with Stockfish 19, comments written for this app.', master: m }))];
+export const byId = new Map(TOPICS.map((t) => [t.id, t]));
+/** An opening the player already knows and wants to keep. */
+export function addOwn(o: Opening) { const t = openingTopic(o); const i = TOPICS.findIndex((x) => x.id === t.id); if (i >= 0) TOPICS[i] = t; else TOPICS.push(t); byId.set(t.id, t); }
+// ---- Exercises ------------------------------------------------------------------------------------------------------------
+export interface PlanItem { f: string; t: string[]; b: string; pv: string[]; a: string[]; w: { u: string; d: number; r: string[]; t: string }[]; e: number; g: number }
+export type Item = { id: string; d: number } & ({ kind: 'line'; fen: string; moves: string[]; theme: string } | { kind: 'calc'; fen: string; moves: string[]; theme: string } | { kind: 'plan'; p: PlanItem } | { kind: 'safe'; f: string; x: string; r: string[]; b: string; pv: string[]; a: string[] } | { kind: 'threat'; f: string; t: string[]; b: string; pv: string[]; a: string[] } | { kind: 'play'; f: string; m: 'win' | 'save'; e: number } | { kind: 'ending'; fen: string; e: Ending });
+export const P: { line: Map<string, Item[]>; plan: Item[]; safe: Item[]; threat: Item[]; play: Item[] } = { line: new Map(), plan: [], safe: [], threat: [], play: [] };
+export const DATA = ['puzzles', 'more', 'endpuzzles', 'plans', 'safe', 'threats', 'playouts'];
+export async function loadContent() {
+  if (P.plan.length) return; const [a, b, c, plans, safe, threats, plays] = await Promise.all(DATA.map(async (n) => { const r = await fetch(`data/${n}.json`); if (!r.ok) throw new Error(`The exercises could not be loaded (${n}).`); return r.json(); }));
+  for (const [id, fen, moves, rating, theme] of [...a.puzzles, ...b.puzzles, ...c.puzzles] as [string, string, string, number, string][]) { const l = P.line.get(theme) ?? []; l.push({ id, kind: 'line', d: rating, fen, moves: moves.split(' '), theme }); P.line.set(theme, l); }
+  P.safe = safe.items.map((s: { id: string; l: number }) => ({ ...s, id: 's' + s.id, kind: 'safe', d: s.l })); P.plan = plans.items.map((p: PlanItem) => ({ id: 'p' + p.f, kind: 'plan', d: Math.max(500, 2100 - p.g * 40), p })); P.threat = threats.items.map((t: { f: string; g: number }) => ({ ...t, id: 't' + t.f, kind: 'threat', d: Math.max(500, 1900 - t.g * 30) })); P.play = plays.items.map((x: { f: string; e: number; m: string }) => ({ ...x, id: 'w' + x.f, kind: 'play', d: x.m === 'win' ? 2600 - x.e * 20 : 2000 - x.e * 20 }));
+}
+const cache = new Map<string, Item[]>();
+export function pool(t: Topic): Item[] {
+  let r = cache.get(t.id); if (r) return r; const [a, x, y] = t.src.split(':');
+  if (t.ending) r = [t.ending.fen, ...t.ending.variants].map((fen) => ({ id: `e${t.id}|${fen}`, kind: 'ending', d: 0, fen, e: t.ending! })); else if (t.domain === 'tactics') r = P.line.get(t.src) ?? []; else if (a === 'end') r = P.line.get(x) ?? [];
+  else if (a === 'calc') r = x.split(',').flatMap((k) => P.line.get(k) ?? []).filter((q) => q.kind === 'line' && q.moves.length >= 4).map((q) => ({ ...q, kind: 'calc' }) as Item);
+  else if (a === 'safe') { const [lo, hi] = x.split('-').map(Number); r = P.safe.filter((q) => q.d >= lo && q.d < hi); } else if (a === 'threat') { const h = P.threat.length >> 1; const s = [...P.threat].sort((p, q) => p.d - q.d); r = +x ? s.slice(h) : s.slice(0, h); }
+  else if (a === 'play') { const s = P.play.filter((q) => q.kind === 'play' && q.m === x).sort((p, q) => p.d - q.d); const h = s.length >> 1; r = +y ? s.slice(h) : s.slice(0, h); }
+  else if (a === 'mix') r = P.plan.filter((q) => q.kind === 'plan' && q.p.t.length > 1 && q.p.g >= +x); else r = P.plan.filter((q) => q.kind === 'plan' && q.p.t.includes(a)); cache.set(t.id, r); return r;
+}
+export const DOMAIN_NAME: Record<Domain, string> = { thinking: 'Thinking', tactics: 'Tactics', calculation: 'Calculation', strategy: 'Plans', openings: 'Openings', endgames: 'Endgames', masters: 'Master games' };

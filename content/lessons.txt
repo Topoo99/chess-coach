@@ -1,0 +1,350 @@
+# t-hangingPiece | tactics | 0 | hangingPiece | Take what is free
+idea: A piece is free when nobody protects it, or when it is attacked more times than it is defended. After every move of your opponent, look for one.
+spot: Go through the enemy pieces one by one and ask: who protects this?
+parts: *undefended pieces; pieces attacked twice and defended once; protectors that are pinned
+mistake: Playing your own plan without looking at what your opponent just left behind.
+# t-mateIn1 | tactics | 0 | mateIn1 | Checkmate in one move
+idea: Before anything else, look at every check. If the king has no escape square, nobody can block and nobody can take, it is mate.
+spot: Check all your checks, even the strange ones.
+parts: *mate with the queen; mate with a rook; mate with a minor piece or a pawn
+mistake: Giving a check that looks strong but leaves one escape square.
+# t-fork | tactics | 0 | fork | The fork
+idea: One piece attacks two things at once. Your opponent can save only one of them.
+spot: Look for a king, queen or loose piece that can be hit together. Knights do it best, but every piece can.
+parts: *knight forks; queen forks; pawn forks; forks with check
+mistake: Landing on a square where your forking piece can simply be taken.
+# t-pin | tactics | 0 | pin | The pin
+idea: A pinned piece cannot move, or should not, because something bigger stands behind it. A pinned piece is also a bad defender.
+spot: Look for enemy pieces on one line with their king or queen.
+parts: *absolute pin, on the king; relative pin, on a bigger piece; attacking the pinned piece again
+mistake: Taking the pinned piece too early instead of attacking it once more.
+# t-mateIn2 | tactics | 1 | mateIn2 | Checkmate in two moves
+idea: Your first move takes away the last escape, the second one mates. Every answer must lose.
+spot: Start with checks. Then look at the few answers your opponent has.
+parts: *check, then mate; sacrifice, then mate; quiet move, then mate
+mistake: Stopping at the first check without looking at every reply.
+# t-skewer | tactics | 1 | skewer | The skewer
+idea: You attack a big piece, it moves away, and you take the one standing behind it.
+spot: Look for the king or queen in front of another piece on the same line.
+parts: *king in front; queen in front; endgame skewers after a promotion
+mistake: Checking from a square where the king comes back and protects the piece behind.
+# t-discoveredAttack | tactics | 1 | discoveredAttack | The discovered attack
+idea: One piece moves out of the way and opens the line of another. The piece that moves can make a threat of its own.
+spot: Look for your bishop, rook or queen hidden behind your own piece.
+parts: *discovered attack on the queen; discovered check; choosing the best square for the moving piece
+mistake: Moving the front piece to a harmless square instead of making a second threat.
+# t-backRankMate | tactics | 1 | backRankMate | The back rank
+idea: A king behind its own three pawns has no air. A rook or queen on the last rank is mate.
+spot: Count who guards the back rank. If it is one piece, take it or pull it away.
+parts: *simple back rank mate; removing the guard; making air for your own king
+mistake: Forgetting that your own back rank is weak too.
+# t-deflection | tactics | 1 | deflection | Deflection
+idea: An enemy piece has an important job. Force it to leave, and the job is not done any more.
+spot: Ask what each defender protects, then attack it or offer it something.
+parts: *deflecting the guard of a mate square; deflecting the guard of a piece
+mistake: Attacking the target again when it is easier to remove its guard.
+# t-attackingF2F7 | tactics | 1 | attackingF2F7 | Attack on f7 and f2
+idea: At the start only the king protects f7 and f2. Two attackers are often enough.
+spot: Bishop on c4 and a second piece aiming at f7, or the same against f2.
+parts: *sacrifice on f7; queen and bishop together; defending your own f2
+mistake: Taking on f7 with only one attacker and no follow-up.
+# t-mateIn3 | tactics | 2 | mateIn3 | Checkmate in three moves
+idea: The same work as mate in two, one step deeper. Forcing moves keep the tree small.
+spot: Checks first, then captures, then threats of mate.
+parts: *a chain of checks; one quiet move in the middle
+mistake: Checking the king towards safety.
+# t-attraction | tactics | 2 | attraction | Attraction
+idea: Offer something on a bad square, and an enemy king or queen has to step onto it.
+spot: Ask: if this piece stood there, would I win? Then find a way to force it there.
+parts: *pulling the king; pulling the queen into a fork
+mistake: Sacrificing without having calculated the next move.
+# t-sacrifice | tactics | 2 | sacrifice | The sacrifice
+idea: You give material and get something bigger back: mate, more material or an attack that cannot be stopped.
+spot: A sacrifice needs forcing moves behind it. If the next move is quiet, count again.
+parts: *sacrifice for mate; sacrifice to win material back; sacrifice to open the king
+mistake: Giving a piece because it looks beautiful.
+# t-trappedPiece | tactics | 2 | trappedPiece | The trapped piece
+idea: A piece without safe squares is lost, even if nobody attacks it yet.
+spot: Look at bishops and queens deep in your camp and count their exits.
+parts: *trapping a bishop with pawns; trapping the queen; not getting trapped
+mistake: Attacking the piece at once. Close the last exit first.
+# t-capturingDefender | tactics | 2 | capturingDefender | Take the defender
+idea: If one piece holds everything together, take it, even for a piece of the same value.
+spot: Find what protects the target, then see if you can capture that.
+parts: *trading off the guard; sacrificing to remove the guard
+mistake: Attacking a well protected target instead of its protector.
+# t-doubleCheck | tactics | 2 | doubleCheck | Double check
+idea: Two pieces give check together. Taking or blocking one is not enough: the king must move.
+spot: A discovered check where the moving piece also gives check.
+parts: *double check and mate; double check to win material
+mistake: Playing a normal discovered check when a double check was possible.
+# t-intermezzo | tactics | 3 | intermezzo | The in-between move
+idea: Before you take back, look for a stronger move: a check or a bigger threat. The capture often waits.
+spot: Every time you are about to recapture, stop for a second.
+parts: *in-between check; in-between threat; seeing your opponent's in-between move
+mistake: Taking back automatically.
+# t-defensiveMove | tactics | 3 | defensiveMove | The only defence
+idea: Sometimes the best move just holds. Find the threat, list the moves that stop it, choose the one that loses nothing.
+spot: The attack looks strong and most moves lose.
+parts: *stopping mate; giving back material; counterattack as defence
+mistake: Panic. The first defence you see is often not the best.
+# t-clearance | tactics | 3 | clearance | Clearance
+idea: Your own piece stands on the square or line you need. Move it away with force.
+spot: You see a winning move that is blocked by your own piece.
+parts: *clearing a square; clearing a line
+mistake: Giving up the idea because your own piece is in the way.
+# t-kingsideAttack | tactics | 3 | kingsideAttack | Attack on the castled king
+idea: Count attackers and defenders near the king. With more attackers, open a line and go.
+spot: Your queen and two pieces point at the king, and few defenders are near.
+parts: *sacrifice on h7; opening the g-file; bringing the last piece
+mistake: Starting before all pieces are ready.
+# t-exposedKing | tactics | 3 | exposedKing | The king without shelter
+idea: An open king can be checked again and again. Use the checks to win time, material or the game.
+spot: No pawns in front of the king, and your queen is near.
+parts: *checks that win a piece; chasing the king to the middle
+mistake: Giving random checks that help the king run away.
+# t-long | tactics | 3 | long | Combinations of three moves and more
+idea: Long lines are short ideas joined together. Name each step before you calculate the next.
+spot: The first forcing move wins nothing yet, but opens the next one.
+parts: *mixed themes; keeping the picture in your head
+mistake: Playing the first move and hoping.
+# t-quietMove | tactics | 4 | quietMove | The quiet move
+idea: No check, no capture, and still nothing can be done against it. These moves are the hardest to see.
+spot: All forcing moves almost work. Ask which small move makes them work.
+parts: *quiet move that threatens mate; quiet move that closes the net
+mistake: Looking only at checks.
+# t-interference | tactics | 4 | interference | Interference
+idea: Put something on the line between two enemy pieces, and they stop protecting each other.
+spot: A long line between a defender and what it defends.
+parts: *cutting a rook; cutting a bishop or queen
+mistake: Attacking the defender when cutting its line is faster.
+# t-xRayAttack | tactics | 4 | xRayAttack | The X-ray
+idea: A rook, bishop or queen works through another piece on its line. It protects or attacks the square behind.
+spot: Two heavy pieces on the same line with something between them.
+parts: *X-ray defence; X-ray attack
+mistake: Counting only the first attacker on a square.
+# t-zugzwang | tactics | 4 | zugzwang | Zugzwang
+idea: Your opponent would be fine without moving, but must move, and every move loses something.
+spot: Few pieces, little space, no free moves left.
+parts: *in pawn endings; losing a move on purpose
+mistake: Hurrying with a push when waiting wins.
+# t-veryLong | tactics | 4 | veryLong | Very long lines
+idea: Four moves and more. Calculate one line to the end, judge the position, then compare.
+spot: A forced sequence with only one good answer each time.
+parts: *keeping the main line; checking the last position twice
+mistake: Stopping one move too early.
+# t-mix | tactics | 5 | mix | Mixed tactics at master level
+idea: No names and no hints. In a real game nobody tells you that there is something to find.
+spot: Use the same routine every time: checks, captures, threats, then the quiet moves.
+parts: *everything together, rated 2000 and higher
+mistake: Trusting the first idea.
+# h-safe | thinking | 0 | safe:0-1000 | Is my move safe?
+idea: Before you let go of a piece, ask one question: what can my opponent take or check after this move? This one habit saves more points than any opening.
+spot: Do it on every move, also when you feel sure. Especially then.
+parts: *the safety check; reading your opponent's last move; when to spend time
+mistake: Playing the natural move in three seconds.
+# h-threat | thinking | 0 | threat:0 | What does my opponent want?
+idea: Imagine that you pass and your opponent moves twice. What would hurt you most? That is the threat. Answer it, or find something stronger.
+spot: Look at the last move: what does it attack, what did it open?
+parts: *finding the threat; stopping it with a useful move; ignoring a threat that is not real
+mistake: Looking only at your own ideas.
+# h-safe2 | thinking | 1 | safe:1000-1300 | Safe moves, two steps deep
+idea: The danger is not always a direct capture. Look at one check or one capture more before you decide.
+spot: Loose pieces and an open king make small mistakes expensive.
+parts: *hidden forks; protectors that are taken away; the back rank
+mistake: Stopping when the first answer looks harmless.
+# h-win | thinking | 1 | play:win:0 | Win the won game
+idea: You are clearly ahead. Now the job changes: trade pieces, stop every threat, and never hurry. No fireworks.
+spot: Each trade makes the extra piece bigger. Keep pawns, trade pieces.
+parts: *trade when ahead; keep the king safe; avoid stalemate
+mistake: Relaxing. Most won games are lost in the ten moves after the big win.
+# h-threat2 | thinking | 2 | threat:1 | Stop the plan, then play yours
+idea: Strong players ask what the opponent wants before every plan of their own. A small move that stops it is often the best move on the board.
+spot: You are better and nothing burns. This is exactly when the threat is missed.
+parts: *stopping a break; stopping an invasion; combining defence and plan
+mistake: Calling a defensive move passive.
+# h-save | thinking | 2 | play:save:0 | Save the bad game
+idea: You are worse, not lost. Make it hard: stop the direct threat, activate your worst piece, set problems, and use your time.
+spot: One bad move does not decide a game. The second one right after it does.
+parts: *after a mistake, breathe; find the most annoying move; drawing chances
+mistake: Playing fast because you are angry, and making a second mistake.
+# h-safe3 | thinking | 3 | safe:1300-1700 | Safe moves against strong players
+idea: Now the punishing move is quiet or three steps away. Compare two or three candidate moves before you choose.
+spot: Positions where everything looks fine are the ones that need care.
+parts: *comparing candidates; long tactical answers
+mistake: Checking only the move you like.
+# h-win2 | thinking | 3 | play:win:1 | Win with a small advantage
+idea: A small advantage grows when you improve step by step and give nothing back.
+spot: Ask which of your pieces does nothing, and fix that first.
+parts: *improve, then act; choosing the right trade
+mistake: Forcing matters when time is on your side.
+# h-save2 | thinking | 4 | play:save:1 | Defend like a wall
+idea: Passive pieces lose slowly, active pieces hold. Look for counterplay before the position closes.
+spot: Count what your opponent really threatens, not what looks scary.
+parts: *active defence; fortress ideas; the right endgame
+mistake: Waiting without a plan.
+# h-safe4 | thinking | 4 | safe:1700-2100 | The last safety check
+idea: At a high level games are decided by one hidden resource. Your last look before moving is still the same question.
+spot: The move that wins at once deserves the longest look.
+parts: *hidden resources; quiet refutations
+mistake: Trusting the evaluation from a minute ago.
+# h-mix | thinking | 5 | safe:1900-2400 | Decide under pressure
+idea: The same routine for every move: what changed, what is the threat, which candidates, is it safe.
+spot: The routine takes a few seconds when it is a habit.
+parts: *the full routine
+mistake: Dropping the routine when the position gets exciting.
+# c-force | calculation | 0 | calc:mateIn2 | Checks, captures, threats
+idea: Calculation starts with moves that force an answer. They cut the tree: your opponent has only one or two replies.
+spot: List them in this order: checks, captures, threats.
+parts: *finding forcing moves; the opponent's best reply
+mistake: Calculating a line in which your opponent helps you.
+# c-cand | calculation | 1 | calc:fork,discoveredAttack,deflection | Candidate moves
+idea: Choose two or three moves first, then calculate each once. Do not jump between them.
+spot: If the first idea fails, the second one often works because of what you saw.
+parts: *choosing candidates; calculating each to the end; comparing
+mistake: Falling in love with the first move.
+# c-see | calculation | 2 | calc:mateIn3,sacrifice,attraction | See the board after three moves
+idea: The pieces stay still, you move them in your head. After each step, say where the important pieces stand.
+spot: When the picture gets foggy, go back to the last clear position.
+parts: *holding the picture; stepping stones
+mistake: Leaving a piece on its old square in your head.
+# c-defend | calculation | 3 | calc:long,exposedKing,intermezzo | Calculate the defence too
+idea: Half of calculation is finding the best move for the other side. Give your opponent the most annoying reply.
+spot: Before you trust a line, try to refute it yourself.
+parts: *the best defence; in-between moves for both sides
+mistake: Stopping when the line looks good for you.
+# c-long | calculation | 4 | calc:veryLong,quietMove | Long lines with a quiet move
+idea: The forcing line ends, and a quiet move decides. Stop at the end of the checks and look around.
+spot: Your opponent has no useful move, only then a quiet move works.
+parts: *the end of the forcing line; judging the final position
+mistake: Judging the position while a capture is still hanging.
+# c-master | calculation | 5 | calc:veryLong,mix | Calculation at master level
+idea: Choose candidates, calculate cleanly, check for the opponent's trick, and decide.
+spot: Use your time where the position changes for good: captures, pawn moves, sacrifices.
+parts: *everything together
+mistake: Calculating everything. Calculate what matters.
+# s-develop | strategy | 0 | develop | Bring everyone into the game
+idea: A piece at home does not play. In the first ten moves every move should bring a new piece out.
+spot: Count the pieces that have moved, yours and theirs. The side with more can attack.
+parts: *knights and bishops first; not moving the same piece twice; connecting the rooks
+mistake: Moving one piece three times while the others sleep.
+# s-castle | strategy | 0 | castle | Castle in time
+idea: The centre opens sooner or later. When it does, your king must already be gone, and your rook must be in the game.
+spot: If the e-file or d-file can open, castle now.
+parts: *when to castle; which side; what to keep in front of the king
+mistake: Attacking with your king still in the middle.
+# s-centre | strategy | 0 | centre | Pawns in the centre
+idea: A pawn on the fourth rank in the middle gives your pieces room and takes squares from your opponent.
+spot: When a centre push is protected and safe, it is usually right.
+parts: *taking space; attacking the other centre; keeping the pawns protected
+mistake: Playing on the edge while the centre is free.
+# s-trade | strategy | 0 | tradeAhead | Trade when you are ahead
+idea: With an extra piece, every equal trade makes your advantage bigger. Trade pieces, not pawns.
+spot: You are ahead, and an equal trade is on the board.
+parts: *which trades help; keeping pawns to win later
+mistake: Avoiding trades because the position is fun.
+# s-openFile | strategy | 1 | openFile | Rooks on open files
+idea: A rook needs a road without pawns. Whoever takes the open file first often keeps it.
+spot: After each pawn trade, look at which file has just opened.
+parts: *taking the file; doubling rooks; half-open files against a pawn
+mistake: Leaving the rook behind its own pawns.
+# s-improve | strategy | 1 | improve | Wake up your worst piece
+idea: When you have no plan, find your worst piece and give it a better square. This is a plan.
+spot: Count the squares each piece can use. The lowest number needs help.
+parts: *finding the worst piece; finding its best square; the road to get there
+mistake: Moving the good pieces again because they are easy to move.
+# s-king | strategy | 1 | kingActive | The king walks in the endgame
+idea: Without queens and with few pieces, the king is as strong as a piece. Bring it to the centre.
+spot: Few pieces left and no mating danger.
+parts: *when it is safe; going to the centre; attacking pawns with the king
+mistake: Leaving the king at home out of habit.
+# s-weak | strategy | 1 | weakPawn | Attack weak pawns
+idea: A pawn without neighbours needs pieces to protect it. Attack it, and those pieces become passive.
+spot: Isolated pawns, especially on half-open files.
+parts: *finding the target; tying down the defenders; a second target
+mistake: Attacking something that a pawn can protect.
+# s-break | strategy | 2 | break | The pawn break
+idea: Closed positions change only with pawns. A break attacks the enemy pawns and opens lines for your pieces.
+spot: Look where your pawn chain points: that is the side to open.
+parts: *preparing the break; the right moment; which pawn takes back
+mistake: Waiting until your opponent opens the position first.
+# s-outpost | strategy | 2 | outpost | The outpost
+idea: A square that no enemy pawn can attack, protected by your own pawn, is a home for a knight.
+spot: Look at the squares next to pawns that have moved away or been traded.
+parts: *finding the hole; the knight's road; what to do from there
+mistake: Trading the strong knight without a reason.
+# s-seventh | strategy | 2 | seventh | The rook on the seventh rank
+idea: On the 7th rank a rook attacks pawns from the side and keeps the king on the edge.
+spot: You control an open file: the seventh rank is the end of the road.
+parts: *getting there; two rooks together; stopping it
+mistake: Staying on the file without going in.
+# s-passed | strategy | 2 | passedPush | Passed pawns must move
+idea: No enemy pawn can stop it, so pieces have to. Every step makes it stronger and ties them down.
+spot: Push when the next square is under your control.
+parts: *pushing with support; the king helps; sacrificing for promotion
+mistake: Pushing so far that the pawn cannot be protected.
+# s-blockade | strategy | 2 | blockade | Stop the passed pawn
+idea: Put a piece right in front of the passed pawn. A knight does it best: it still attacks other squares.
+spot: The square in front of the pawn is free: take it before the pawn does.
+parts: *the best blocker; attacking the blocked pawn
+mistake: Blocking with the queen, which has better things to do.
+# s-iqpFor | strategy | 3 | iqpFor | Play with the isolated queen's pawn
+idea: Your d-pawn has no neighbours, but it gives space, open lines and strong squares. Play fast and actively.
+spot: Pieces on the board favour you. Trades favour the other side.
+parts: *active pieces; the push to d5; attack on the king
+mistake: Trading pieces until only the weak pawn is left.
+# s-iqpAgainst | strategy | 3 | iqpAgainst | Play against the isolated queen's pawn
+idea: Block the pawn, trade the attacking pieces, then win the pawn.
+spot: The square in front of the pawn belongs to you.
+parts: *the blockade; trading minor pieces; heavy pieces against the pawn
+mistake: Letting the pawn move forward.
+# s-attack | strategy | 3 | kingAttack | Bring pieces to the king
+idea: Attack with more pieces than the king has defenders. Invite the lazy pieces before you sacrifice.
+spot: Your pieces can reach the king's side faster than theirs.
+parts: *counting attackers; the queen comes last; opening a line
+mistake: Attacking with the queen alone.
+# s-storm | strategy | 3 | storm | Pawn storm with opposite castling
+idea: Kings on different sides: both attack. Speed decides, so every move should open a line at the king.
+spot: Your pawns in front of the enemy king are free to run.
+parts: *the race; opening a file; when to stop and defend
+mistake: Slow moves in a race.
+# s-rookBehind | strategy | 3 | rookBehind | Rooks behind passed pawns
+idea: Behind the pawn a rook gets stronger with each step, whether the pawn is yours or theirs.
+spot: Rook endgames with a passed pawn on either side.
+parts: *behind your own pawn; behind the enemy pawn
+mistake: Protecting the pawn from the side or the front.
+# s-plan | strategy | 4 | mix:10 | Choose between two good plans
+idea: Several ideas are possible and only one fits. Compare what each one gives your opponent.
+spot: Ask: which plan improves me and also stops them?
+parts: *comparing plans; timing; changing the plan
+mistake: Playing a good plan at the wrong moment.
+# s-plan2 | strategy | 5 | mix:0 | Plans at master level
+idea: The differences are small now. The right plan is the one that still works after the best reply.
+spot: Look for the move that improves your position without giving anything.
+parts: *small differences; patience
+mistake: Changing the position when it is already going your way.
+# e-pawn | endgames | 1 | end:pawnEndgame | Pawn endings: count first
+idea: With only kings and pawns nothing is a matter of taste: a move wins or it does not. Count the race before you touch a piece.
+spot: Compare: who promotes first, and is there a check at the end?
+parts: *counting a race; making a passed pawn; winning the opposition
+mistake: Pushing a pawn by feeling. A pawn can never go back.
+# e-rook | endgames | 2 | end:rookEndgame | Rook endings: activity first
+idea: Rook endings are the most common endings. An active rook is often worth more than a pawn.
+spot: Ask whether your rook attacks something or only protects.
+parts: *active rook; cutting off the king; checks from behind
+mistake: Holding a pawn with a rook that cannot move any more.
+# e-bishop | endgames | 3 | end:bishopEndgame | Bishop endings
+idea: A bishop sees only one colour. Put your pawns on the other colour, and attack those of your opponent on yours.
+spot: Look at the colour of the pawns before you trade.
+parts: *good and bad bishops; passed pawns on both sides
+mistake: Leaving your pawns on the colour of the enemy bishop.
+# e-knight | endgames | 3 | end:knightEndgame | Knight endings
+idea: A knight is strong near and weak far away. Knight endings are close to pawn endings: the passed pawn far away decides.
+spot: Look for a fork that wins a pawn or stops a passed pawn.
+parts: *forks in the ending; the far passed pawn
+mistake: Sending the knight to the edge of the board.
+# e-queen | endgames | 4 | end:queenEndgame | Queen endings
+idea: The most advanced passed pawn counts more than the number of pawns. Keep your king safe from endless checks.
+spot: Checks first, then the square from which your queen does two jobs.
+parts: *advanced pawn; hiding from checks; trading queens at the right time
+mistake: Taking a pawn and running into perpetual check.
